@@ -289,6 +289,21 @@ void config_gpio_coldrst(void)
 	gpio_direction_output(GPIO_COLDRST,1);
 }
 
+#define GPIO_CODEC_AMP_MUTE	IMX_GPIO_NR(4, 29)
+#define GPIO_CODEC_EP_SHDN	IMX_GPIO_NR(3, 19)
+
+void config_gpio_codec(void)
+{
+	clock_enable(CCGR_GPIO3, 1);
+	clock_enable(CCGR_GPIO4, 1);
+
+	gpio_request(GPIO_CODEC_AMP_MUTE, "codec amp mute");
+	gpio_direction_output(GPIO_CODEC_AMP_MUTE, 0);
+
+	gpio_request(GPIO_CODEC_EP_SHDN, "codec earphone shdn");
+	gpio_direction_output(GPIO_CODEC_EP_SHDN, 0);
+}
+
 static iomux_v3_cfg_t const board_id_pads[] = {
 	IMX8MM_PAD_SAI5_RXD1_GPIO3_IO22 | MUX_PAD_CTRL(GPIO_PAD_CTRL),
 };
@@ -345,6 +360,7 @@ void board_init_f(ulong dummy)
 	timer_init();
 
 	config_gpio_coldrst();
+	config_gpio_codec();
 	power_init_3v3();
 
 	preloader_console_init();
